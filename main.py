@@ -26,8 +26,7 @@ TEXT = "My kettle now boils at 6:58, two minutes before my alarm, so I wake up g
 
 
 def main():
-    # Gate guard: the sealed scorer rejects empty or over-280-char text,
-    # so assert the joke is inside the gate before writing it out.
+    # Gate guard: keep the joke a single non-empty line before writing.
     assert 1 <= len(TEXT) <= 280, "entry text outside a sane one-line gate"
     assert "\n" not in TEXT, "entry must be one line"
     # Final check after running locally: output is byte-identical to TEXT
